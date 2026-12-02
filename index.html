@@ -114,7 +114,7 @@
     <a href="#roads">Roads</a><a href="#model">Our model</a><a href="#history">History</a>
   </div>
   <div class="date">Wednesday, December 2, 2026</div>
-  <a class="subbtn" href="https://docs.google.com/forms/d/e/1FAIpQLSf4G0_BclOXpIbgpFS1yb4Ux39IaBuIYSo3LBwyMmVr_eV9rg/viewform?usp=publish-editor">Get the daily email</a>
+  <a class="subbtn" href="#subscribe">Get the daily email</a>
 </div></nav>
 
 <header class="hero" id="danger"><div class="wrap">
@@ -178,7 +178,45 @@
   <div class="card"><figure><img src="charts/danger_calendar.png" alt="Every forecast day since 2021, colored by UAC danger rating"><figcaption>Every forecast day since 2021, colored by UAC danger rating</figcaption></figure></div>
 </div></section>
 
-<div class="wrap" id="subscribe"><div class="subband"><h2>Get this report every morning</h2><p>Free daily email at 7:30 AM with the avalanche rating, snow, weather and roads.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf4G0_BclOXpIbgpFS1yb4Ux39IaBuIYSo3LBwyMmVr_eV9rg/viewform?usp=publish-editor">Subscribe</a></div></div>
+<div class="wrap" id="subscribe"><div class="subband">
+  <h2 id="sub-title">Get this report every morning</h2>
+  <p>A free email at 7:30 AM with the avalanche rating, new snow, weather and canyon roads.</p>
+  <form id="sub-form" class="subform" action="https://docs.google.com/forms/d/e/1FAIpQLSf4G0_BclOXpIbgpFS1yb4Ux39IaBuIYSo3LBwyMmVr_eV9rg/formResponse" method="POST" target="sub-frame">
+    <input type="email" name="entry.212315299" placeholder="you@example.com" required
+           aria-label="Email address" autocomplete="email">
+    <input type="hidden" id="sub-action" name="entry.1021689056" value="Subscribe">
+    <button type="submit" id="sub-button">Subscribe</button>
+  </form>
+  <div id="sub-done" class="subdone" hidden>&#10003; <span id="sub-msg">You're subscribed! Your first report arrives tomorrow at 7:30 AM.</span></div>
+  <a href="#" id="sub-toggle" class="subtoggle">Already subscribed? Unsubscribe</a>
+  <iframe name="sub-frame" title="sign-up" hidden></iframe>
+</div></div>
+<script>
+  // Send the email to the Google Form, then show a thank-you message instead of the form
+  const form = document.getElementById("sub-form");
+  const action = document.getElementById("sub-action");
+  const toggle = document.getElementById("sub-toggle");
+  form.addEventListener("submit", function () {
+    const leaving = action && action.value === "Unsubscribe";
+    setTimeout(function () {
+      form.hidden = true;
+      if (toggle) toggle.hidden = true;
+      document.getElementById("sub-msg").textContent = leaving
+        ? "You're unsubscribed. You won't get any more emails."
+        : "You're subscribed! Your first report arrives tomorrow at 7:30 AM.";
+      document.getElementById("sub-done").hidden = false;
+    }, 400);
+  });
+  // Switch the same box between subscribing and unsubscribing
+  if (toggle) toggle.addEventListener("click", function (event) {
+    event.preventDefault();
+    const unsub = action.value !== "Unsubscribe";
+    action.value = unsub ? "Unsubscribe" : "Subscribe";
+    document.getElementById("sub-button").textContent = unsub ? "Unsubscribe" : "Subscribe";
+    document.getElementById("sub-title").textContent = unsub ? "Unsubscribe from the daily email" : "Get this report every morning";
+    toggle.textContent = unsub ? "Changed your mind? Subscribe" : "Already subscribed? Unsubscribe";
+  });
+</script>
 <footer><div class="wrap">
   <b>Ski Patrol Daily Report</b> &middot; ACC 525 group project &middot; Jake Orr, Marlee Lotaki, Skye Meyers<br>
   Data: Utah Avalanche Center (avalanche.org), NRCS SNOTEL, Open-Meteo, National Weather Service, Ski Utah, UDOT Traffic.<br>
