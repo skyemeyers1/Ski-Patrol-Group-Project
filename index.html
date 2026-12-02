@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ski Patrol – Dec 2</title>
+<style>
+  :root { --navy:#14213d; --accent:#4CAF50; --bg:#eef2f7; --card:#fff; --muted:#6b7280; --line:#e5e9f0; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); font-family:"Helvetica Neue", Arial, sans-serif; color:#1f2937; }
+  a { color:inherit; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  /* Top navigation */
+  nav { background:var(--navy); color:#fff; position:sticky; top:0; z-index:10; box-shadow:0 2px 8px rgba(0,0,0,.2); }
+  nav .wrap { display:flex; align-items:center; gap:28px; height:60px; }
+  nav .logo { font-weight:800; font-size:19px; letter-spacing:.5px; white-space:nowrap; }
+  nav .links { display:flex; gap:20px; font-size:14px; overflow-x:auto; }
+  nav .links a { text-decoration:none; color:#c9d6ea; white-space:nowrap; }
+  nav .links a:hover { color:#fff; }
+  nav .date { margin-left:auto; font-size:13px; color:#9fb3d1; white-space:nowrap; }
+
+  /* Hero */
+  .hero { background:linear-gradient(120deg, var(--navy) 0%, #23395d 55%, var(--accent) 140%); color:#fff; padding:44px 0 90px; }
+  .hero .wrap { display:grid; grid-template-columns:1.4fr 1fr; gap:32px; align-items:center; }
+  .eyebrow { text-transform:uppercase; letter-spacing:2px; font-size:13px; color:#9fb3d1; }
+  .hero h1 { font-size:46px; margin:8px 0 14px; line-height:1.05; }
+  .hero h1 .lvl { background:var(--accent); color:#111; padding:2px 18px; border-radius:40px; }
+  .hero p.bl { font-size:18px; line-height:1.55; color:#e2e8f0; max-width:560px; margin:0 0 20px; }
+  .btn { display:inline-block; background:#fff; color:var(--navy); padding:10px 18px; border-radius:8px; font-weight:700; text-decoration:none; font-size:14px; }
+  .hero .who { font-size:13px; color:#9fb3d1; margin-top:14px; }
+  .modelbox { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:16px; padding:22px; backdrop-filter:blur(4px); }
+  .modelbox h3 { margin:0 0 4px; font-size:13px; text-transform:uppercase; letter-spacing:1.5px; color:#c9d6ea; }
+
+  /* Stat strip overlapping the hero */
+  .stats { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:-58px; }
+  .stat { background:var(--card); border-radius:14px; padding:16px 18px; box-shadow:0 6px 18px rgba(20,33,61,.08); }
+  .stat .label { display:block; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); font-weight:700; }
+  .stat .value { display:block; font-size:30px; font-weight:800; color:var(--navy); margin:4px 0 2px; }
+  .stat .sub { font-size:12px; color:var(--muted); }
+
+  /* Sections and cards */
+  section { padding:40px 0 4px; scroll-margin-top:70px; }
+  section > .wrap > h2 { font-size:26px; margin:0 0 4px; color:var(--navy); }
+  section > .wrap > p.intro { margin:0 0 18px; color:var(--muted); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .grid.wide-left { grid-template-columns:1.2fr 1fr; }
+  .grid.wide-right { grid-template-columns:1fr 1.5fr; }
+  .card { background:var(--card); border-radius:14px; padding:22px; box-shadow:0 2px 8px rgba(20,33,61,.06); }
+  .card h3 { margin:0 0 14px; font-size:13px; text-transform:uppercase; letter-spacing:1.2px; color:var(--muted); }
+  figure { margin:0; }
+  figure img { width:100%; height:auto; border-radius:8px; display:block; }
+  figcaption { font-size:13px; color:var(--muted); margin-top:8px; }
+  .muted { color:var(--muted); }
+
+  /* 7-day forecast tiles */
+  .days { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-bottom:16px; }
+  .day { background:#f4f6fa; border-radius:10px; padding:10px 4px; text-align:center; font-size:13px; }
+  .day.snowy { background:#e0ecff; outline:2px solid #93b4f0; }
+  .day span { display:block; }
+  .day .dnum { font-size:11px; color:var(--muted); }
+  .day .icon { font-size:22px; margin:4px 0; color:#1d6fb8; }
+  .day .snow { font-weight:800; font-size:16px; color:#1d4ed8; }
+  .day .temps { font-size:11px; color:#555; margin-top:2px; }
+
+  .facts { border-top:1px solid var(--line); padding-top:6px; }
+  .fact { display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .fact:last-child { border-bottom:0; }
+  .ficon { font-size:20px; width:28px; text-align:center; }
+  .flabel { color:var(--muted); flex:1; }
+
+  /* Model accuracy numbers */
+  .bigstats { display:flex; gap:28px; margin:8px 0 18px; }
+  .bigstats div { font-size:13px; color:var(--muted); }
+  .bigstats .big { display:block; font-size:44px; font-weight:800; color:#7c3aed; line-height:1; }
+
+  .subbtn { background:var(--accent); color:#111; text-decoration:none; font-weight:700; font-size:13px;
+             padding:8px 14px; border-radius:8px; white-space:nowrap; }
+  .subband { margin-top:48px; background:#fff; border-radius:16px; padding:28px; text-align:center;
+              box-shadow:0 2px 8px rgba(20,33,61,.06); }
+  .subband h2 { margin:0 0 6px; color:var(--navy); }
+  .subband p { margin:0 0 16px; color:var(--muted); }
+  .subband .btn { background:var(--navy); color:#fff; }
+  footer { background:var(--navy); color:#9fb3d1; margin-top:48px; padding:28px 0; font-size:13px; line-height:1.7; }
+  footer b { color:#fff; }
+
+  /* Phones and narrow windows: stack everything into one column */
+  @media (max-width: 860px) {
+    .hero .wrap, .grid, .grid.wide-left, .grid.wide-right { grid-template-columns:1fr; }
+    .stats { grid-template-columns:repeat(2,1fr); }
+    .hero h1 { font-size:34px; }
+    nav .date { display:none; }
+    .days { grid-template-columns:repeat(4,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">&#10052; Ski Patrol</div>
+  <div class="links">
+    <a href="#danger">Danger</a><a href="#weather">Weather</a><a href="#snow">Snow</a>
+    <a href="#roads">Roads</a><a href="#model">Our model</a><a href="#history">History</a>
+  </div>
+  <div class="date">Wednesday, December 2, 2026</div>
+  
+</div></nav>
+
+<header class="hero" id="danger"><div class="wrap">
+  <div>
+    <div class="eyebrow">Cottonwood Canyons &middot; UAC Salt Lake zone &middot; Wednesday, December 2, 2026</div>
+    <h1>Avalanche danger:<br><span class="lvl">1 &middot; Low</span></h1>
+    <p class="bl">Generally safe avalanche conditions. Watch for unstable snow on isolated terrain features.</p>
+    <a class="btn" href="https://utahavalanchecenter.org/forecast/salt-lake">Read the full UAC forecast &rarr;</a>
+    <div class="who">Forecast by Utah Avalanche Center</div>
+  </div>
+  <div class="modelbox">
+    <h3>Our model predicts</h3>
+    <div style="margin:10px 0 4px;"><span style="display:inline-block;background:#FF9800;color:#fff;font-size:24px;font-weight:bold;padding:8px 18px;border-radius:30px;">Considerable</span></div>
+    <table style="width:100%;border-collapse:collapse;margin-top:14px;"><tr><td style="width:20%;padding:0 2px;text-align:center;vertical-align:top;"><div style="background:#4CAF50;color:#111;padding:8px 0;font-size:12px;font-weight:bold;border-radius:4px;line-height:1.3;"><span style="font-size:15px;">1</span><br>Low</div><div style="font-size:11px;color:#e2e8f0;padding-top:4px;font-weight:bold;">&#9650; UAC</div></td><td style="width:20%;padding:0 2px;text-align:center;vertical-align:top;"><div style="background:#FFEB3B;color:#111;padding:8px 0;font-size:12px;font-weight:bold;border-radius:4px;line-height:1.3;"><span style="font-size:15px;">2</span><br>Moderate</div><div style="font-size:11px;color:#e2e8f0;padding-top:4px;font-weight:bold;">&nbsp;</div></td><td style="width:20%;padding:0 2px;text-align:center;vertical-align:top;"><div style="background:#FF9800;color:#fff;padding:8px 0;font-size:12px;font-weight:bold;border-radius:4px;line-height:1.3;"><span style="font-size:15px;">3</span><br>Considerable</div><div style="font-size:11px;color:#e2e8f0;padding-top:4px;font-weight:bold;">&#9650; Model</div></td><td style="width:20%;padding:0 2px;text-align:center;vertical-align:top;"><div style="background:#F44336;color:#fff;padding:8px 0;font-size:12px;font-weight:bold;border-radius:4px;line-height:1.3;"><span style="font-size:15px;">4</span><br>High</div><div style="font-size:11px;color:#e2e8f0;padding-top:4px;font-weight:bold;">&nbsp;</div></td><td style="width:20%;padding:0 2px;text-align:center;vertical-align:top;"><div style="background:#212121;color:#fff;padding:8px 0;font-size:12px;font-weight:bold;border-radius:4px;line-height:1.3;"><span style="font-size:15px;">5</span><br>Extreme</div><div style="font-size:11px;color:#e2e8f0;padding-top:4px;font-weight:bold;">&nbsp;</div></td></tr></table>
+    <p style="margin:12px 0 0;font-size:14px;color:#e2e8f0;">Our model says <b>Considerable</b>; UAC says <b>Low</b>.</p>
+  </div>
+</div></header>
+
+<div class="wrap"><div class="stats"><div class="stat"><span class="label">New snow 24h</span><span class="value">0&quot;</span><span class="sub">average of 4 resorts</span></div><div class="stat"><span class="label">Base depth</span><span class="value">34&quot;</span><span class="sub">average of 4 resorts</span></div><div class="stat"><span class="label">Snowpack</span><span class="value">90%</span><span class="sub">of normal for today</span></div><div class="stat"><span class="label">Snow next 7 days</span><span class="value">12.0&quot;</span><span class="sub">Open-Meteo forecast</span></div><div class="stat"><span class="label">Wind today</span><span class="value">22 mph</span><span class="sub">max wind speed</span></div></div></div>
+
+<section id="weather"><div class="wrap">
+  <h2>Weather this week</h2>
+  <p class="intro">New snow and wind are the two biggest drivers of avalanche danger in our model.</p>
+  <div style="margin-bottom:20px;"><div style="background:#dcfce7;color:#15803d;padding:10px 14px;border-radius:8px;font-weight:bold;">&#10003; No active NWS weather alerts</div></div>
+  <div class="grid">
+    <div class="card"><h3>Next 7 days</h3><div class="days"><div class="day"><b>Wed</b><span class="dnum">Dec 2</span><span class="icon">&#9728;</span><span class="snow">0.2&quot;</span><span class="temps">30&deg; / 22&deg;</span></div><div class="day"><b>Thu</b><span class="dnum">Dec 3</span><span class="icon">&#9728;</span><span class="snow">0.2&quot;</span><span class="temps">28&deg; / 18&deg;</span></div><div class="day snowy"><b>Fri</b><span class="dnum">Dec 4</span><span class="icon">&#10052;</span><span class="snow">7.7&quot;</span><span class="temps">25&deg; / 15&deg;</span></div><div class="day snowy"><b>Sat</b><span class="dnum">Dec 5</span><span class="icon">&#10052;</span><span class="snow">2.9&quot;</span><span class="temps">16&deg; / 10&deg;</span></div><div class="day"><b>Sun</b><span class="dnum">Dec 6</span><span class="icon">&#9728;</span><span class="snow">0.5&quot;</span><span class="temps">16&deg; / 3&deg;</span></div><div class="day"><b>Mon</b><span class="dnum">Dec 7</span><span class="icon">&#9728;</span><span class="snow">0.1&quot;</span><span class="temps">18&deg; / 2&deg;</span></div><div class="day"><b>Tue</b><span class="dnum">Dec 8</span><span class="icon">&#9728;</span><span class="snow">0.3&quot;</span><span class="temps">15&deg; / -3&deg;</span></div></div><div class="facts"><div class="fact"><span class="ficon">&#10052;</span><span class="flabel">Snowiest day</span><b>Friday &ndash; 7.7&quot;</b></div><div class="fact"><span class="ficon">&#127788;</span><span class="flabel">Windiest day</span><b>Friday &ndash; 23 mph</b></div><div class="fact"><span class="ficon">&#127777;</span><span class="flabel">Coldest night</span><b>Tuesday &ndash; -3&deg;F</b></div></div></div>
+    <div class="card"><h3>Snowfall &amp; temperature</h3><figure><img src="charts/forecast_7day.png" alt="7-day forecast: snowfall bars, high/low temperature lines"><figcaption>7-day forecast: snowfall bars, high/low temperature lines</figcaption></figure></div>
+  </div>
+</div></section>
+
+<section id="snow"><div class="wrap">
+  <h2>Snow &amp; resorts</h2>
+  <p class="intro">Today's resort reports from Ski Utah, and how the snowpack compares with a normal year.</p>
+  <div class="grid wide-right">
+    <div class="card"><h3>Resort snow reports</h3><table style="width:100%;border-collapse:collapse;"><tr><td style="width:50%;padding:4px;vertical-align:top;"><div style="background:#f4f6fa;border-radius:8px;padding:12px;text-align:center;"><div style="font-weight:bold;color:#14213d;">Alta</div><div style="font-size:30px;font-weight:bold;color:#1d6fb8;">0&quot;</div><div style="font-size:11px;color:#6b7280;">new snow 24h</div><div style="font-size:12px;margin-top:8px;">48h 1&quot; &middot; base 37&quot;<br>5 lifts open</div></div></td><td style="width:50%;padding:4px;vertical-align:top;"><div style="background:#f4f6fa;border-radius:8px;padding:12px;text-align:center;"><div style="font-weight:bold;color:#14213d;">Snowbird</div><div style="font-size:30px;font-weight:bold;color:#1d6fb8;">0&quot;</div><div style="font-size:11px;color:#6b7280;">new snow 24h</div><div style="font-size:12px;margin-top:8px;">48h 1&quot; &middot; base 39&quot;<br>5 lifts open</div></div></td></tr><tr><td style="width:50%;padding:4px;vertical-align:top;"><div style="background:#f4f6fa;border-radius:8px;padding:12px;text-align:center;"><div style="font-weight:bold;color:#14213d;">Brighton</div><div style="font-size:30px;font-weight:bold;color:#1d6fb8;">0&quot;</div><div style="font-size:11px;color:#6b7280;">new snow 24h</div><div style="font-size:12px;margin-top:8px;">48h 3&quot; &middot; base 30&quot;<br>3 lifts open</div></div></td><td style="width:50%;padding:4px;vertical-align:top;"><div style="background:#f4f6fa;border-radius:8px;padding:12px;text-align:center;"><div style="font-weight:bold;color:#14213d;">Solitude</div><div style="font-size:30px;font-weight:bold;color:#1d6fb8;">1&quot;</div><div style="font-size:11px;color:#6b7280;">new snow 24h</div><div style="font-size:12px;margin-top:8px;">48h 3&quot; &middot; base 28&quot;<br>4 lifts open</div></div></td></tr></table></div>
+    <div class="card"><h3>Snowpack vs. normal</h3><figure><img src="charts/snowpack_vs_normal.png" alt="Snowpack this season compared with the normal (median) year"><figcaption>Snowpack this season compared with the normal (median) year</figcaption></figure></div>
+  </div>
+</div></section>
+
+<section id="roads"><div class="wrap">
+  <h2>Canyon roads</h2>
+  <p class="intro">SR-210 (Little Cottonwood) and SR-190 (Big Cottonwood) from the UDOT Traffic API.</p>
+  <div class="card"><table style="width:100%;border-collapse:collapse;font-size:14px;"><tr><th style="text-align:left;padding:6px;font-size:12px;color:#6b7280;border-bottom:2px solid #d0d7e2;">Road</th><th style="text-align:left;padding:6px;font-size:12px;color:#6b7280;border-bottom:2px solid #d0d7e2;">Surface</th><th style="text-align:left;padding:6px;font-size:12px;color:#6b7280;border-bottom:2px solid #d0d7e2;">Restriction</th></tr><tr><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;">SR-210 Upper Little Cottonwood Canyon</td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;"><span style="background:#dcfce7;color:#15803d;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:12px;">Dry</span></td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;color:#555;">none</td></tr><tr><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;">SR-190 Spruces and above</td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;"><span style="background:#dcfce7;color:#15803d;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:12px;">Dry</span></td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;color:#555;">none</td></tr><tr><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;">SR-210 Mouth of Little Cottonwood to SR-190</td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;"><span style="background:#dcfce7;color:#15803d;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:12px;">Dry</span></td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;color:#555;">none</td></tr><tr><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;">SR-190 Big Cottonwood Canyon Mouth to Spruces</td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;"><span style="background:#dcfce7;color:#15803d;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:12px;">Dry</span></td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;color:#555;">none</td></tr><tr><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;">SR-190 Spruces and above</td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;"><span style="background:#fde2e1;color:#b42318;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:12px;">Ice</span></td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;color:#555;">-</td></tr><tr><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;">SR-210 Upper Little Cottonwood Canyon</td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;"><span style="background:#e0ecff;color:#1d4ed8;font-weight:bold;font-size:12px;padding:3px 10px;border-radius:12px;">Wet</span></td><td style="padding:8px 6px;border-bottom:1px solid #eef0f3;color:#555;">-</td></tr></table></div>
+</div></section>
+
+<section id="model"><div class="wrap">
+  <h2>How good is our model?</h2>
+  <p class="intro">A linear regression trained on four past seasons, tested on the 2025-26 season.</p>
+  <div class="grid wide-right">
+    <div class="card"><h3>Test season accuracy</h3><div class="bigstats"><div><span class="big">73%</span>exact match</div><div><span class="big">100%</span>within one level</div></div>
+      <p style="line-height:1.6;margin:0;">The model looks at <b>new snow (24h and 72h)</b>, <b>wind</b>,
+      <b>warming</b> and <b>yesterday's rating</b>, then rounds its estimate to the nearest danger level.
+      It's a class project &ndash; the official UAC rating always wins.</p></div>
+    <div class="card"><h3>Predicted vs. actual</h3><figure><img src="charts/predicted_vs_actual.png" alt="How our regression model did against UAC's real ratings"><figcaption>How our regression model did against UAC's real ratings</figcaption></figure></div>
+  </div>
+</div></section>
+
+<section id="history"><div class="wrap">
+  <h2>Past seasons</h2>
+  <p class="intro">Each row is one season (November to April); the numbers on the right count days rated Considerable or higher.</p>
+  <div class="card"><figure><img src="charts/danger_calendar.png" alt="Every forecast day since 2021, colored by UAC danger rating"><figcaption>Every forecast day since 2021, colored by UAC danger rating</figcaption></figure></div>
+</div></section>
+
+
+<footer><div class="wrap">
+  <b>Ski Patrol Daily Report</b> &middot; ACC 525 group project &middot; Jake Orr, Marlee Lotaki, Skye Meyers<br>
+  Data: Utah Avalanche Center (avalanche.org), NRCS SNOTEL, Open-Meteo, National Weather Service, Ski Utah, UDOT Traffic.<br>
+  Always check the official UAC forecast before heading into avalanche terrain.
+</div></footer>
+
+</body>
+</html>
